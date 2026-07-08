@@ -1,0 +1,6 @@
+numpy
+pandas
+transformers
+umap-learn
+plotly
+biopython
