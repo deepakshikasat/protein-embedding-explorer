@@ -1,38 +1,24 @@
 # Protein Embedding Explorer
 
-    Protein-family clustering workflow with ESM-2-ready scripts and precomputed demo embeddings.
+Upgraded from synthetic proteins to **real public UniProt human proteins** across GPCR, kinase, cytokine, and complement examples. The current projection uses transparent amino-acid composition features so it runs lightweight; the repo remains structured for replacing those features with ESM-2 embeddings.
 
-    ## Dataset
+## Reproduce
 
-    Synthetic protein-family metadata plus an adapter design for public UniProt downloads.
+```bash
+python scripts/run_pipeline.py
+```
 
-    ## Methods
+## Outputs
 
-    - Sequence metadata table
-- Embedding matrix
-- 2D projection for clustering
-- Nearest-neighbor ready coordinates
-
-    ## Reproduce
-
-    ```bash
-    python scripts/run_pipeline.py
-    ```
-
-    ## Outputs
-
-    - `data/proteins.csv`
-- `outputs/protein_embeddings.npy`
+- `data/uniprot_proteins.csv`
+- `outputs/sequence_features.csv`
 - `outputs/embedding_coordinates.csv`
 - `figures/embedding_map.svg`
 
-    ## Analysis Report
+## Analysis Report
 
-    Open `reports/analysis_report.html` for the full hypothesis, data provenance,
-    process, outputs, and interpretation narrative.
+Open `reports/analysis_report.html` for the hypothesis, public data provenance, process, outputs, and interpretation.
 
-    ## Portfolio Note
+## Portfolio Note
 
-    This repository uses public or synthetic demonstration data only. It is
-    intended to show reproducible computational biology and AI/ML workflow
-    design without relying on confidential or employer-owned material.
+This repository uses public data sources or clearly labelled synthetic demonstration data only. No employer-owned or confidential data are included.

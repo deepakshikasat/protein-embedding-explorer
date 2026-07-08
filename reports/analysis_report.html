@@ -1,34 +1,16 @@
 <!doctype html>
-    <html lang="en">
-    <head>
-      <meta charset="utf-8">
-      <meta name="viewport" content="width=device-width, initial-scale=1">
-      <title>Protein Embedding Explorer - Analysis Report</title>
-      <style>
-        body { font-family: Arial, sans-serif; margin: 40px; line-height: 1.55; color: #17202a; max-width: 980px; }
-        h1 { margin-bottom: 0; }
-        .subtitle { color: #5d6d7e; margin-top: 6px; }
-        section { border-top: 1px solid #d8dee4; padding-top: 18px; margin-top: 24px; }
-        code { background: #f6f8fa; padding: 2px 5px; border-radius: 4px; }
-        figure { margin: 24px 0; }
-        img { max-width: 100%; border: 1px solid #d8dee4; }
-        figcaption { color: #5d6d7e; font-size: 0.92rem; margin-top: 6px; }
-      </style>
-    </head>
-    <body>
-      <h1>Protein Embedding Explorer</h1>
-      <p class="subtitle">Bench to Bytes portfolio analysis report. Uses only public or synthetic data.</p>
-      <section><h2>Hypothesis</h2><p>Protein embeddings should place functionally related proteins closer together than unrelated proteins.</p></section>
-      <section><h2>Data</h2><p>Synthetic protein-family metadata and embeddings with a project structure designed for public UniProt downloads and Hugging Face ESM-2 embeddings.</p></section>
-      <section><h2>Process</h2><ol><li>Generated synthetic protein sequences across kinase, GPCR, transporter, and cytokine-like families.</li>
-<li>Created a demo embedding matrix with family-level structure.</li>
-<li>Projected embeddings to two coordinates for visualization.</li>
-<li>Saved coordinates and a labelled family-colored embedding map.</li></ol></section>
-      <section><h2>Outputs</h2><ul><li><code>data/proteins.csv</code></li>
-<li><code>outputs/protein_embeddings.npy</code></li>
-<li><code>outputs/embedding_coordinates.csv</code></li>
-<li><code>figures/embedding_map.svg</code></li></ul></section>
-      <section><h2>Interpretation</h2><p>The embedding map separates synthetic families, illustrating the expected qualitative check before using real UniProt sequences and ESM-2 embeddings.</p></section>
-      <section><h2>Figures</h2><figure><img src="../figures/embedding_map.svg" alt="figures/embedding_map.svg"><figcaption>figures/embedding_map.svg</figcaption></figure></section>
-    </body>
-    </html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Protein Embedding Explorer - Analysis Report</title>
+<style>body{font-family:Arial,sans-serif;margin:40px;line-height:1.55;color:#17202a;max-width:980px}.subtitle{color:#5d6d7e}section{border-top:1px solid #d8dee4;padding-top:18px;margin-top:24px}code{background:#f6f8fa;padding:2px 5px;border-radius:4px}img{max-width:100%;border:1px solid #d8dee4}figcaption{color:#5d6d7e;font-size:.92rem}</style></head>
+<body><h1>Protein Embedding Explorer</h1><p class="subtitle">Bench to Bytes portfolio analysis report. Public data sources are named explicitly.</p>
+<section><h2>Hypothesis</h2><p>Real protein sequences should show family-related structure even with simple composition features, while learned ESM-2 embeddings are the natural next upgrade.</p></section>
+<section><h2>Data</h2><p>UniProt REST API for selected reviewed human protein accessions across GPCR, kinase, cytokine, and complement families.</p></section>
+<section><h2>Process</h2><ol><li>Fetched protein metadata and sequences from UniProt.</li>
+<li>Computed amino-acid composition and simple biochemical fractions.</li>
+<li>Projected standardized features with SVD/PCA.</li>
+<li>Generated a labelled family-colored sequence feature map.</li></ol></section>
+<section><h2>Outputs</h2><ul><li><code>data/uniprot_proteins.csv</code></li>
+<li><code>outputs/sequence_features.csv</code></li>
+<li><code>outputs/embedding_coordinates.csv</code></li></ul></section>
+<section><h2>Interpretation</h2><p>This is now real public sequence data. The method is deliberately lightweight; the honest interpretation is that this demonstrates representation workflow and provenance before adding ESM-2.</p></section>
+<section><h2>Figures</h2><figure><img src="../figures/embedding_map.svg" alt="figures/embedding_map.svg"><figcaption>figures/embedding_map.svg</figcaption></figure></section></body></html>
